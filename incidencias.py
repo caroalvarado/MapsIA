@@ -1,3 +1,9 @@
+def obtener_entrantes(grafo, nodo):
+    """Regresa los nodos que tienen una arista hacia 'nodo'."""
+    return [origen for origen, vecinos in grafo.items()
+            if any(v == nodo for v, _ in vecinos)]
+
+
 def aplicar_incidencias(grafo, filas=10, columnas=10):
     incidencias_aplicadas = []
     tipos_validos = ["bloqueo", "trafico", "radar"]
@@ -6,6 +12,7 @@ def aplicar_incidencias(grafo, filas=10, columnas=10):
     print("  Tipos disponibles: bloqueo, trafico, radar\n")
 
     for i in range(3):
+
         while True:
             try:
                 entrada = input(f"  Incidencia {i+1} - Nodo (fila,columna): ")
@@ -25,15 +32,25 @@ def aplicar_incidencias(grafo, filas=10, columnas=10):
             else:
                 print("Tipo inválido. Elige: bloqueo, trafico o radar")
 
-        nuevos_vecinos = []
-        for (vecino, costo) in grafo[nodo]:
-            if tipo == "bloqueo":
-                pass  # elimina la arista
-            else:
-                nuevos_vecinos.append((vecino, 3))  
+        # Guardar ANTES de modificar
+        grafo_snapshot = {n: list(v) for n, v in grafo.items()}
 
-        grafo[nodo] = nuevos_vecinos
+        #SALIENTES
+        if tipo == "bloqueo":
+            grafo[nodo] = []
+        else:
+            grafo[nodo] = [(v, 3) for v, _ in grafo[nodo]]
+
+        #ENTRANTES
+        for origen in obtener_entrantes(grafo_snapshot, nodo):
+            if tipo == "bloqueo":
+                grafo[origen] = [(v, c) for v, c in grafo[origen]
+                                 if v != nodo]
+            else:
+                grafo[origen] = [(v, 3) if v == nodo else (v, c)
+                                 for v, c in grafo[origen]]
+
         incidencias_aplicadas.append((nodo, tipo))
-        print(f"Incidencia '{tipo}' aplicada en nodo {nodo}\n")
+        print(f"  Incidencia '{tipo}' aplicada en nodo {nodo}\n")
 
     return grafo, incidencias_aplicadas

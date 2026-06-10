@@ -1,6 +1,7 @@
 from ciudad import crear_ciudad
 from incidencias import aplicar_incidencias
 from dijkstra import obtener_dos_rutas
+from visualizar import mostrar_mapa     
 
 def mostrar_ruta(ruta, costo, numero):
     if ruta is None:
@@ -32,32 +33,35 @@ def main():
     print("MAPS")
     print("="*50)
 
-    #Crear ciudad
+    # Crear ciudad
     grafo = crear_ciudad()
 
-    #Incidencias
+    # Incidencias
     print("\nIncidencias:")
     grafo, incidencias = aplicar_incidencias(grafo)
 
-    #Origen y destino
+    # Origen y destino
     print("\nRecorrido:")
     origen  = pedir_coordenada("  Origen  (fila,columna): ")
     destino = pedir_coordenada("  Destino (fila,columna): ")
 
     print(f"\nRutas de {origen} → {destino}:")
 
-    #Rutas
+    # Rutas
     ruta1, costo1, ruta2, costo2 = obtener_dos_rutas(grafo, origen, destino)
 
     if ruta1 is None:
         print("\nNo se encontró ningún camino, intenta de nuevo.")
         return
 
-    #Resultados
+    # Resultados
     mostrar_ruta(ruta1, costo1, 1)
     mostrar_ruta(ruta2, costo2, 2)
 
-    #Resultado final
+    # Mapa visual                            
+    mostrar_mapa(grafo, ruta1, ruta2, incidencias)
+
+    # Resultado final
     print("\nResultado final:")
     if ruta2 is None or costo1 <= costo2:
         print(f"   Toma la Ruta 1 → {costo1} minutos")
@@ -65,6 +69,7 @@ def main():
         print(f"   Toma la Ruta 2 → {costo2} minutos")
 
     print()
+
 
 if __name__ == "__main__":
     main()

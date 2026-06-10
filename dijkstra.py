@@ -25,7 +25,7 @@ def dijkstra(grafo, origen, destino, aristas_bloqueadas=set()):
     return None, float('inf')  # No se encontró camino
 
 def obtener_dos_rutas(grafo, origen, destino):
-    # Ruta 1 óptima
+    # Ruta 1
     ruta1, costo1 = dijkstra(grafo, origen, destino)
 
     if ruta1 is None:
